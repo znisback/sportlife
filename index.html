@@ -1,0 +1,94 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SportLife 🍀</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,600;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--a:#a06bff;--p:#141019;--c:#221b2e;--s:#b3a9c4;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{background:#000;color:#fff;font:15px/1.4 Rubik,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+input{width:100%;padding:11px;border-radius:8px;border:1px solid #4a405c;background:var(--c)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+h1{font-size:1.5rem;font-style:italic;font-weight:900}small{display:block;color:var(--s)}b{display:block;overflow-wrap:anywhere}
+.cta{background:var(--a);color:#0d0814;font-weight:600;padding:12px;border-radius:99px}
+#login,#form{display:grid;gap:12px}#login{max-width:360px;margin:12vh auto;padding:32px;background:var(--p);border-radius:12px;text-align:center}
+#app{height:100dvh;display:grid;grid:"n m" minmax(0,1fr) "f f" auto/220px minmax(0,1fr);gap:8px;padding:8px}
+nav{grid-area:n;display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--p);border-radius:10px}
+nav h1{margin-bottom:16px}nav button{text-align:left;padding:10px;color:var(--s);font-weight:600}nav button.ativo,nav button:hover{color:#fff}#sair{margin-top:auto}
+main{grid-area:m;overflow:auto;padding:24px;border-radius:10px;background:linear-gradient(#3a1d6e,var(--p) 280px)}
+h2{margin:8px 0 16px;font-size:1.8rem}#busca{max-width:420px;border-radius:99px}
+#cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.cartao{text-align:left;background:var(--c);padding:12px;border-radius:8px}.cartao:hover,li:hover{background:#ffffff18}
+.capa{display:grid;place-items:center;aspect-ratio:1;border-radius:6px;font-size:2.5rem;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+ul{list-style:none}li{display:flex;align-items:center;border-radius:6px}li button{padding:10px}.faixa{flex:1;text-align:left;min-width:0}.tocando b,[aria-pressed=true]{color:var(--a)}
+footer{grid-area:f;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:16px;padding:6px 8px}
+.info{display:flex;gap:12px;align-items:center;min-width:0}.info .capa{width:52px;flex:none;font-size:1.3rem;margin:0}
+.bts{display:flex;justify-content:center;align-items:center;gap:20px;font-size:1.3rem}
+#tocar{width:40px;height:40px;border-radius:50%;background:#fff;color:#000}
+.tempo{display:flex;gap:8px;align-items:center;font-size:.75rem;color:var(--s)}.tempo input{flex:1;min-width:0}#vol{width:120px;justify-self:end}
+dialog{margin:auto;width:min(400px,92vw);padding:24px;border:0;border-radius:12px;background:var(--p);color:#fff}dialog::backdrop{background:#000b}
+@media(max-width:700px){#app{grid:"m" minmax(0,1fr) "f" auto "n" auto/minmax(0,1fr)}
+nav{flex-direction:row;justify-content:space-around;padding:2px 2px env(safe-area-inset-bottom)}nav h1{display:none}nav button{padding:10px 4px;font-size:.75rem}#sair{margin:0}
+main{padding:16px}footer{grid-template-columns:minmax(0,1fr);gap:4px;background:var(--c);border-radius:10px}#vol{display:none}}
+</style></head><body>
+<form id="login" hidden><h1>sportlife 🍀</h1><p>Entre para ouvir sua música</p>
+<input name="nome" placeholder="Nome" aria-label="Nome" autocomplete="username" autocapitalize="none" required>
+<input name="senha" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password" required>
+<button class="cta">Entrar</button><p id="erro" role="alert"></p></form>
+<div id="app" hidden>
+<nav><h1>sportlife 🍀</h1><button data-v="inicio" class="ativo">Início</button><button data-v="buscar">Buscar</button><button data-v="curtidas">♥ Curtidas</button><button id="abrir">＋ Enviar</button><button id="sair">Sair</button></nav>
+<main><input id="busca" type="search" placeholder="O que você quer ouvir?" aria-label="Buscar" hidden><h2 id="titulo"></h2><div id="cartoes"></div><ul id="lista"></ul><p id="estado" role="status"></p></main>
+<footer><div class="info"><span id="capa" class="capa">♪</span><div><b id="nome">Escolha uma música</b><small id="quem"></small></div></div>
+<div><div class="bts"><button id="alea" aria-label="Aleatório" aria-pressed="false">⇄</button><button id="ant" aria-label="Anterior">⏮︎</button><button id="tocar" aria-label="Tocar">▶︎</button><button id="prox" aria-label="Próxima">⏭︎</button><button id="rep" aria-label="Repetir fila" aria-pressed="false">↻</button></div>
+<div class="tempo"><span id="t">0:00</span><input id="barra" type="range" max="100" value="0" aria-label="Posição" disabled><span id="d">0:00</span></div></div>
+<input id="vol" type="range" max="1" step="0.01" value="1" aria-label="Volume"></footer></div>
+<dialog id="envio"><form id="form"><h2>Enviar música</h2><input id="ft" placeholder="Nome da música" aria-label="Nome da música" maxlength="80" required><input id="fa" placeholder="Artista" aria-label="Artista" maxlength="80" required><input id="arq" type="file" accept=".mp3,.m4a,.mp4,.webm,.ogg,.wav" aria-label="Arquivo até 50 MB" required><button class="cta" id="publicar">Publicar música</button><button type="button" id="fechar">Cancelar</button><p id="fmsg" role="status"></p></form></dialog>
+<script>
+const $=id=>document.getElementById(id), audio=new Audio();
+let musicas=[],eu='',vista='inicio',fila=[],atual=null,alea=false,rep=false;
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const el=(t,x='',c='')=>{const e=document.createElement(t);e.textContent=x;e.className=c;return e};
+const cor=m=>`linear-gradient(135deg,hsl(${[...m.id].reduce((a,c)=>a+c.charCodeAt(0),0)%360} 60% 45%),#221530)`;
+const fmt=s=>Number.isFinite(s)?`${s/60|0}:${String(s%60|0).padStart(2,'0')}`:'0:00';
+function telaLogin(){audio.pause();$('envio').close();$('app').hidden=true;$('login').hidden=false}
+async function api(u,o){const r=await fetch(u,o).catch(()=>{throw Error('Sem conexão com o servidor')});const d=await r.json().catch(()=>({}));
+ if(r.status===401&&u!=='/api/login')telaLogin();if(!r.ok)throw Error(d.erro||'Erro no servidor');return d}
+async function carregar(){({eu,musicas}=await api('/api/musicas'));$('login').hidden=true;$('app').hidden=false;desenhar()}
+const visiveis=()=>{const q=vista==='buscar'?norm($('busca').value.trim()):'';return musicas.filter(m=>(vista!=='curtidas'||m.curtidas.includes(eu))&&norm(m.titulo+' '+m.artista).includes(q))};
+async function acao(u,method){try{await api(u,{method});await carregar()}catch(e){alert(e.message)}}
+function desenhar(){const l=visiveis(),h=new Date().getHours();
+ $('titulo').textContent=vista==='curtidas'?'Músicas curtidas':vista==='buscar'?'Buscar':`${h<5||h>=18?'Boa noite':h<12?'Bom dia':'Boa tarde'}, ${eu}`;
+ $('busca').hidden=vista!=='buscar';
+ $('cartoes').replaceChildren(...(vista==='inicio'?l.slice(0,6):[]).map(m=>{const b=el('button','','cartao'),c=el('span',m.titulo[0],'capa');c.style.background=cor(m);b.append(c,el('b',m.titulo),el('small',m.artista));b.onclick=()=>tocar(m,l);return b}));
+ $('lista').replaceChildren(...l.map(m=>{const li=el('li','',m.id===atual?'tocando':''),b=el('button','','faixa'),c=el('button',m.curtidas.includes(eu)?'♥':'♡'),r=el('button','✕');
+  b.append(el('b',m.titulo),el('small',`${m.artista}, enviada por ${m.por}`));b.onclick=()=>tocar(m,l);
+  c.ariaLabel='Curtir';c.onclick=()=>acao(`/api/musicas/${m.id}/curtir`,'POST');
+  r.ariaLabel='Remover';r.onclick=async()=>{if(!confirm(`Remover “${m.titulo}”?`))return;if(m.id===atual)parar();await acao(`/api/musicas/${m.id}`,'DELETE')};
+  li.append(b,c,r);return li}));
+ $('estado').textContent=l.length?'':musicas.length?'Nenhuma música aqui.':'Toque em “Enviar” para adicionar a primeira música.'}
+function tocar(m,l){if(l)fila=l.map(x=>x.id);atual=m.id;audio.src=`/api/musicas/${m.id}/arquivo`;audio.play().catch(()=>{});
+ $('nome').textContent=m.titulo;$('quem').textContent=m.artista;$('capa').textContent=m.titulo[0];$('capa').style.background=cor(m);desenhar()}
+function parar(){atual=null;audio.pause();audio.removeAttribute('src');audio.load();$('nome').textContent='Escolha uma música';$('quem').textContent='';$('capa').textContent='♪';$('capa').style.background='';tempo()}
+function pular(p,auto){let l=fila.map(id=>musicas.find(m=>m.id===id)).filter(Boolean);if(!l.length){l=visiveis();fila=l.map(m=>m.id)}if(!l.length)return;
+ const i=l.findIndex(m=>m.id===atual);
+ if(alea&&l.length>1){let j;do j=Math.random()*l.length|0;while(j===i);return tocar(l[j])}
+ if(auto&&!rep&&i===l.length-1)return;
+ tocar(l[i<0?0:(i+p+l.length)%l.length])}
+function tempo(){const d=audio.duration,ok=Number.isFinite(d)&&d>0;$('barra').disabled=!ok;$('barra').value=ok?audio.currentTime/d*100:0;$('t').textContent=fmt(audio.currentTime);$('d').textContent=fmt(d)}
+audio.ontimeupdate=audio.onloadedmetadata=tempo;audio.onended=()=>pular(1,true);
+audio.onplay=audio.onpause=()=>{$('tocar').textContent=audio.paused?'▶︎':'❚❚';$('tocar').ariaLabel=audio.paused?'Tocar':'Pausar'};
+audio.onerror=()=>{$('quem').textContent='Não foi possível tocar este arquivo.'};
+$('barra').oninput=e=>{if(Number.isFinite(audio.duration))audio.currentTime=e.target.value/100*audio.duration};
+$('vol').oninput=e=>audio.volume=e.target.value;
+$('tocar').onclick=()=>!atual?pular(1):audio.paused?audio.play().catch(()=>{}):audio.pause();
+$('ant').onclick=()=>audio.currentTime>3?audio.currentTime=0:pular(-1);$('prox').onclick=()=>pular(1);
+$('alea').onclick=e=>e.target.ariaPressed=String(alea=!alea);$('rep').onclick=e=>e.target.ariaPressed=String(rep=!rep);
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vista=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('ativo',x===b));desenhar()});
+$('busca').oninput=desenhar;$('abrir').onclick=()=>{$('fmsg').textContent='';$('envio').showModal()};$('fechar').onclick=()=>$('envio').close();
+$('login').onsubmit=async e=>{e.preventDefault();const f=e.target;$('erro').textContent='';try{await api('/api/login',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f)))});f.reset();await carregar()}catch(x){$('erro').textContent=x.message}};
+$('sair').onclick=async()=>{await api('/api/sair',{method:'POST'}).catch(()=>{});location.reload()};
+$('form').onsubmit=async e=>{e.preventDefault();const f=$('arq').files[0],titulo=$('ft').value.trim(),artista=$('fa').value.trim(),msg=t=>$('fmsg').textContent=t;
+ if(!titulo||!artista)return msg('Nome e artista não podem ficar em branco.');if(f.size>50*1024*1024)return msg('O arquivo passa de 50 MB.');
+ $('publicar').disabled=true;msg('Enviando…');
+ try{await api('/api/musicas?'+new URLSearchParams({titulo,artista,ext:f.name.split('.').pop().toLowerCase()}),{method:'POST',body:f});e.target.reset();$('envio').close();await carregar()}catch(x){msg(x.message)}finally{$('publicar').disabled=false}};
+carregar().catch(telaLogin);
+</script></body></html>
